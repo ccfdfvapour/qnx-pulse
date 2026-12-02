@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qnx-pulse"
+version = "1.0.0"
+description = "Explain real-time scheduling, IPC and QNX IFS boot hazards on your host"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = ["fastapi==0.115.6", "uvicorn==0.34.0", "pydantic==2.10.6", "httpx==0.28.1", "anyio==4.8.0"]
+
+[project.optional-dependencies]
+test = ["pytest==8.3.5", "pytest-cov==6.0.0"]
+
+[project.scripts]
+qnx-pulse = "qnx_pulse.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["analyzer"]
+
+[tool.setuptools.package-data]
+qnx_pulse = ["data/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["analyzer"]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["qnx_pulse"]
+

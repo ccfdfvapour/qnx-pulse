@@ -1,0 +1,21 @@
+# Illustrative boot configuration; adapt drivers to your QNX Everywhere BSP.
+[virtual=x86_64,uefi] .bootstrap = {
+    startup-x86
+    PATH=/proc/boot:/bin:/sbin
+    LD_LIBRARY_PATH=/proc/boot:/lib:/usr/lib
+    procnto-smp-instr
+}
+[+script] .script = {
+    display_msg "QNX-Pulse boot lab: broken"
+    waitfor /dev/sensor 5
+    sensor-server
+    devc-ser8250 &
+    waitfor /dev/ser1 5
+    control-loop &
+}
+devc-ser8250
+sensor-server
+control-loop
+libc.so
+ldqnx-64.so.2
+libsensor.so.1

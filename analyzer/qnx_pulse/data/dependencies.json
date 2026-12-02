@@ -1,0 +1,7 @@
+{
+  "devc-ser8250": {"needed": ["libc.so"], "provides": ["/dev/ser1"], "daemon": true},
+  "sensor-server": {"needed": ["libc.so", "libsensor.so.1"], "requires": ["/dev/ser1"], "provides": ["/dev/sensor"], "daemon": true},
+  "control-loop": {"needed": ["libc.so", "libm.so"], "requires": ["/dev/sensor"], "daemon": true},
+  "libsensor.so.1": {"needed": ["libc.so"]},
+  "libc.so": {"needed": ["ldqnx-64.so.2"]}
+}
